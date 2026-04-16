@@ -18,7 +18,7 @@ type Config struct {
 	DBUser     string
 	DBName     string
 	DBPassword string
-	DBPost     string
+	DBPort     string
 }
 
 func LoadConfig() (*Config, error) {
@@ -37,6 +37,6 @@ func LoadConfig() (*Config, error) {
 		DBUser:         os.Getenv("DB_USER"),
 		DBName:         os.Getenv("DB_NAME"),
 		DBPassword:     os.Getenv("DB_PASSWORD"),
-		DBPost:         os.Getenv("DB_POST"),
+		DBPort:         os.Getenv("DB_PORT"),
 	}, nil
 }

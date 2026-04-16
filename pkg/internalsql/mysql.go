@@ -10,7 +10,7 @@ import (
 )
 
 func ConnectMySql(cfg *config.Config) (*sql.DB, error) {
-	dataSourceName := fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?parseTime=true&loc=%s", cfg.DBUser, cfg.DBPassword, cfg.DBHost, cfg.Port, cfg.DBName, "Asia%2FJakarta")
+	dataSourceName := fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?parseTime=true&loc=%s", cfg.DBUser, cfg.DBPassword, cfg.DBHost, cfg.DBPort, cfg.DBName, "Asia%2FJakarta")
 
 	db, err := sql.Open("mysql", dataSourceName)
 	if err != nil {

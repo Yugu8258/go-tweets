@@ -3,6 +3,9 @@ package main
 import (
 	"fmt"
 	"go-tweets/internal/config"
+	userHandler "go-tweets/internal/handler/user"
+	userRepo "go-tweets/internal/repository/user"
+	userService "go-tweets/internal/service/user"
 	"go-tweets/pkg/internalsql"
 	"log"
 	"net/http"
@@ -17,7 +20,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	_, err = internalsql.ConnectMySql(cfg)
+	db, err := internalsql.ConnectMySql(cfg)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -30,6 +33,11 @@ func main() {
 			"message": "it's works",
 		})
 	})
+
+	userRepo := userRepo.NewRepository(db)
+	userService := userService.NewService(cfg, userRepo)
+	userHandler := userHandler.NewHandler(r, userService)
+	userHandler.RouteList()
 
 	server := fmt.Sprintf("0.0.0.0:%s", cfg.Port)
 	r.Run(server)
