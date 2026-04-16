@@ -11,10 +11,14 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/go-playground/validator/v10"
 )
 
 func main() {
 	r := gin.Default()
+	
+	validate := validator.New()
+
 	cfg, err := config.LoadConfig()
 	if err != nil {
 		log.Fatal(err)
@@ -36,7 +40,7 @@ func main() {
 
 	userRepo := userRepo.NewRepository(db)
 	userService := userService.NewService(cfg, userRepo)
-	userHandler := userHandler.NewHandler(r, userService)
+	userHandler := userHandler.NewHandler(r,validate, userService)
 	userHandler.RouteList()
 
 	server := fmt.Sprintf("0.0.0.0:%s", cfg.Port)
