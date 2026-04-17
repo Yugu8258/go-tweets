@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"go-tweets/internal/model"
+	"time"
 )
 
 type PostRepository interface {
@@ -12,6 +13,8 @@ type PostRepository interface {
 	GetPostByID(ctx context.Context, postID int64) (*model.PostModel, error)
 
 	UpdatePost(ctx context.Context, model *model.PostModel, postID int64) error
+
+	SoftDeletePost(ctx context.Context, postID int64, now time.Time) error
 }
 
 type postRepository struct {
