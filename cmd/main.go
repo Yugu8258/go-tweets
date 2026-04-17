@@ -16,7 +16,7 @@ import (
 
 func main() {
 	r := gin.Default()
-	
+
 	validate := validator.New()
 
 	cfg, err := config.LoadConfig()
@@ -40,8 +40,8 @@ func main() {
 
 	userRepo := userRepo.NewRepository(db)
 	userService := userService.NewService(cfg, userRepo)
-	userHandler := userHandler.NewHandler(r,validate, userService)
-	userHandler.RouteList()
+	userHandler := userHandler.NewHandler(r, validate, userService)
+	userHandler.RouteList(cfg.SecretJwt)
 
 	server := fmt.Sprintf("0.0.0.0:%s", cfg.Port)
 	r.Run(server)
