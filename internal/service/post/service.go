@@ -18,6 +18,8 @@ type PostService interface {
 	LikeOrUnlikePost(ctx context.Context, postID, userID int64) (int, error)
 
 	DetailPost(ctx context.Context, postID int64) (*dto.DetailPostResponse, int, error)
+
+	GetAllPost(ctx context.Context, param *dto.GetAllPostRequest) (*dto.GetAllPostResponse, int, error)
 }
 
 type postService struct {

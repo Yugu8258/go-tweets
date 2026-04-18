@@ -19,10 +19,10 @@ type (
 
 type (
 	Comment struct {
-		ID        int64     `json:"id"`
-		Username  string    `json:"username"`
-		Content   string    `json:"content"`
-		LikeCount int64     `json:"like_count"`
+		ID        int64  `json:"id"`
+		Username  string `json:"username"`
+		Content   string `json:"content"`
+		LikeCount int64  `json:"like_count"`
 		CreatedAt string `json:"created_at"`
 		UpdatedAt string `json:"updated_at"`
 	}
@@ -34,7 +34,21 @@ type (
 		Content   string    `json:"content"`
 		LikeCount int64     `json:"like_count"`
 		Comments  []Comment `json:"comments"`
-		CreatedAt string `json:"created_at"`
-		UpdatedAt string `json:"updated_at"`
+		CreatedAt string    `json:"created_at"`
+		UpdatedAt string    `json:"updated_at"`
+	}
+)
+
+type (
+	GetAllPostRequest struct {
+		Limit int64 `json:"limit"`
+		Page  int64 `json:"page"`
+	}
+
+	GetAllPostResponse struct {
+		TotalPage   int64                `json:"total_page"`
+		CurrentPage int64                `json:"current_page"`
+		Limit       int64                `json:"limit"`
+		Data        []DetailPostResponse `json:"data"`
 	}
 )

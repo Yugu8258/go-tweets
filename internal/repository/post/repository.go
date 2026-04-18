@@ -3,6 +3,7 @@ package post
 import (
 	"context"
 	"database/sql"
+	"go-tweets/internal/dto"
 	"go-tweets/internal/model"
 	"time"
 )
@@ -21,6 +22,10 @@ type PostRepository interface {
 	DeleteLikePost(ctx context.Context, postID, userID int64) error
 
 	StoreLikePost(ctx context.Context, model *model.PostLikeModel) error
+
+	TotalPost(ctx context.Context) (int64, error)
+
+	GetAllPost(ctx context.Context, param *dto.GetAllPostRequest, offset int) ([]model.PostWithUserModel, error)
 }
 
 type postRepository struct {

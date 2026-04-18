@@ -32,4 +32,5 @@ func (h *Handler) RouteList(secretKey string) {
 
 	routeWithoutAuth := h.api.Group("/tweets")
 	routeWithoutAuth.GET("/:post_id/detail", h.DetailPost)
+	routeWithoutAuth.GET("/all", h.GetAllPost)
 }
