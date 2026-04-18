@@ -13,6 +13,8 @@ type PostService interface {
 	UpdatePost(ctx context.Context, req *dto.CreateOrUpdatePostRequest, postID, userID int64) (int, error)
 
 	DeletePost(ctx context.Context, postID, userID int64) (int, error)
+
+	LikeOrUnlikePost(ctx context.Context, postID, userID int64) (int, error)
 }
 
 type postService struct {
